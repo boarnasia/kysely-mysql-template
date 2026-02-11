@@ -1,0 +1,22 @@
+{
+  "name": "study-prizma",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.2.2",
+    "kysely-ctl": "^0.20.0",
+    "tsx": "^4.21.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "commander": "^14.0.3",
+    "dotenv": "^17.2.4",
+    "kysely": "^0.28.11",
+    "mysql2": "^3.17.0"
+  }
+}
