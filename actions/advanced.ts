@@ -1,5 +1,4 @@
 import { db } from "../lib/kysely";
-import { expressionBuilder } from "kysely";
 
 export default async function runAdvancedQueries() {
     console.log(

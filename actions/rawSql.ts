@@ -2,8 +2,10 @@ import { db } from "../lib/kysely";
 import { sql } from "kysely";
 import { faker } from "@faker-js/faker";
 import type { User } from "../lib/types";
+import { UserStatus } from "../lib/types";
+import type { Insertable } from "kysely";
 
-type SeedUser = Pick<User, "email" | "name" | "status">;
+type SeedUser = Insertable<User>;
 
 export default async function runRawSql() {
     console.log("Seeding users (clearing existing users first)...");
@@ -11,13 +13,11 @@ export default async function runRawSql() {
     await db.deleteFrom("User").execute();
     console.log("Cleared existing users.");
 
-    const seedUsers: SeedUser[] = [
-        ...Array.from({ length: 100 }).map(() => ({
-            email: faker.internet.exampleEmail().toLowerCase(),
-            name: `${faker.person.firstName()} ${faker.person.lastName()}`,
-            status: faker.helpers.arrayElement(["ACTIVE", "INACTIVE"] as const),
-        })),
-    ];
+    const seedUsers = Array.from({ length: 100 }, (): SeedUser => ({
+        email: faker.internet.exampleEmail().toLowerCase(),
+        name: `${faker.person.firstName()} ${faker.person.lastName()}`,
+        status: faker.helpers.arrayElement(Object.values(UserStatus)) as UserStatus,
+    }));
 
     await db
         .insertInto("User")
@@ -49,7 +49,7 @@ export default async function runRawSql() {
     console.log("\n-- Raw SQL: UPDATE `User` SET name = 'Updated Name', updatedAt = NOW() WHERE email = ?");
     const sampleName = "Updated Name";
     const updateResult = await sql`UPDATE \`User\` SET name = ${sampleName}, updatedAt = NOW() WHERE email = ${sampleEmail}`.execute(db);
-    console.log("updated rows:", updateResult.numUpdatedRows);
+    console.log("updated rows:", updateResult.numAffectedRows);
 
     const updatedUser = await db
         .selectFrom("User")
