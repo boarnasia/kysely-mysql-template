@@ -4,7 +4,7 @@ import { defineConfig } from 'kysely-ctl'
 
 export default defineConfig({
     dialect: new MysqlDialect({
-		pool: async () => createPool({
+		pool: createPool({
 			host: process.env.DATABASE_HOST || '127.0.0.1',
 			port: Number(process.env.DATABASE_PORT || 3306),
 			user: process.env.DATABASE_USER || 'root',
